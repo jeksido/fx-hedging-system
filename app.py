@@ -52,7 +52,6 @@ div[data-testid="stDataFrame"] {
     border-radius: 12px;
     overflow: hidden;
 }
-</style>
 /* 六大功能選單 */
 section[data-testid="stSidebar"] div[role="radiogroup"] label {
     background-color: rgba(255, 255, 255, 0.06);
@@ -78,6 +77,7 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {
     color: #FFFFFF;
     font-weight: 500;
 }
+</style>
 """, unsafe_allow_html=True)
 
 from supabase import create_client, Client
