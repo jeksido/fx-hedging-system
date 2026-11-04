@@ -53,6 +53,31 @@ div[data-testid="stDataFrame"] {
     overflow: hidden;
 }
 </style>
+/* 六大功能選單 */
+section[data-testid="stSidebar"] div[role="radiogroup"] label {
+    background-color: rgba(255, 255, 255, 0.06);
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    transition: background-color 0.2s ease;
+}
+
+/* 滑鼠移到選單時 */
+section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+    background-color: rgba(32, 201, 151, 0.18);
+}
+
+/* 目前選取的功能 */
+section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {
+    background-color: rgba(32, 201, 151, 0.25);
+    border-left: 3px solid #20C997;
+}
+
+/* 側邊欄文字 */
+section[data-testid="stSidebar"] div[role="radiogroup"] label p {
+    color: #FFFFFF;
+    font-weight: 500;
+}
 """, unsafe_allow_html=True)
 
 from supabase import create_client, Client
@@ -153,39 +178,14 @@ def show_database_status(compact: bool = False):
 # =====================================================
 # 側邊欄導覽
 # =====================================================
+
 st.sidebar.markdown("""
-<div style="padding: 16px 4px 22px 4px;">
-    <div style="
-        font-size: 28px;
-        font-weight: 800;
-        color: #FFFFFF;
-        letter-spacing: 1px;
-    ">
-        🌱 SoyHedge
-    </div>
-
-    <div style="
-        font-size: 12px;
-        color: #8FE3CF;
-        margin-top: 6px;
-        letter-spacing: 1.5px;
-    ">
-        FINANCIAL RISK MANAGEMENT
-    </div>
-
-    <div style="
-        font-size: 13px;
-        color: #CBD5E1;
-        margin-top: 14px;
-        line-height: 1.8;
-    ">
-        大豆期貨避險決策支援系統
-        <br>
-        Financial Technology Platform
-    </div>
+<div style="padding:16px 4px 22px 4px;">
+<div style="font-size:28px;font-weight:800;color:#FFFFFF;letter-spacing:1px;">🌱 SoyHedge</div>
+<div style="font-size:12px;color:#8FE3CF;margin-top:6px;letter-spacing:1.5px;">FINANCIAL RISK MANAGEMENT</div>
+<div style="font-size:13px;color:#CBD5E1;margin-top:14px;line-height:1.8;">大豆期貨避險決策支援系統<br>Financial Technology Platform</div>
 </div>
 """, unsafe_allow_html=True)
-
 menu = st.sidebar.radio(
     "請選擇模組：",
     [
@@ -254,8 +254,15 @@ if menu == "0. 系統首頁":
 # 模組 1：大豆期貨行情儀表板
 # =====================================================
 elif menu == "1. 大豆期貨行情儀表板":
-    st.header("📈 大豆期貨行情儀表板")
-    st.caption("第一階段先使用 Yahoo Finance 的 ZS=F 作為 CBOT 大豆期貨行情代理資料。")
+       st.markdown("""
+<div style="background:linear-gradient(120deg,#10243A,#176B68);padding:28px 34px;border-radius:16px;margin-bottom:22px;">
+<p style="color:#8FE3CF;font-size:13px;font-weight:600;">MARKET INTELLIGENCE</p>
+<h2 style="color:white;font-size:30px;margin:8px 0;">📈 大豆期貨行情儀表板</h2>
+<p style="color:#DCECE9;font-size:14px;">CBOT Soybean Futures | Real-time Market Dashboard</p>
+</div>
+""", unsafe_allow_html=True)
+
+    st.caption("資料來源：Yahoo Finance｜ZS=F 為 CBOT 大豆期貨行情代理資料，行情可能延遲。")
 
     c1, c2 = st.columns(2)
     with c1:
@@ -328,13 +335,34 @@ elif menu == "1. 大豆期貨行情儀表板":
                 ]
             )
 
-        fig.update_layout(
+                fig.update_layout(
             title="CBOT 大豆期貨歷史行情（ZS=F）",
             xaxis_title="日期",
             yaxis_title="美分／蒲式耳",
             height=560,
             xaxis_rangeslider_visible=False,
             hovermode="x unified",
+            template="plotly_white",
+            paper_bgcolor="#FFFFFF",
+            plot_bgcolor="#FFFFFF",
+            font=dict(
+                family="Arial",
+                size=13,
+                color="#17365D"
+            ),
+            title_font=dict(
+                size=20,
+                color="#10243A"
+            ),
+            margin=dict(l=30, r=30, t=70, b=40),
+            xaxis=dict(
+                showgrid=True,
+                gridcolor="#E8EEF5"
+            ),
+            yaxis=dict(
+                showgrid=True,
+                gridcolor="#E8EEF5"
+            )
         )
         st.plotly_chart(fig, width="stretch")
 
@@ -356,7 +384,14 @@ elif menu == "1. 大豆期貨行情儀表板":
 # 模組 2：大豆採購曝險管理
 # =====================================================
 elif menu == "2. 大豆採購曝險管理":
-    st.header("📝 大豆採購曝險管理")
+       st.markdown("""
+<div style="background:linear-gradient(120deg,#10243A,#176B68);padding:28px 34px;border-radius:16px;margin-bottom:22px;">
+<p style="color:#8FE3CF;font-size:13px;font-weight:600;">PROCUREMENT RISK MANAGEMENT</p>
+<h2 style="color:white;font-size:30px;margin:8px 0;">📝 大豆採購曝險管理</h2>
+<p style="color:#DCECE9;font-size:14px;">Soybean Procurement & Exposure Management</p>
+</div>
+""", unsafe_allow_html=True)
+
     st.caption("建立未來大豆採購需求，追蹤採購期限、避險比例與避險狀態。")
     show_database_status()
 
@@ -598,7 +633,13 @@ elif menu == "2. 大豆採購曝險管理":
 # 模組 3：大豆期貨避險試算器
 # =====================================================
 elif menu == "3. 期貨避險試算器":
-    st.header("🧮 大豆期貨避險試算器")
+        st.markdown("""
+<div style="background:linear-gradient(120deg,#10243A,#176B68);padding:28px 34px;border-radius:16px;margin-bottom:22px;">
+<p style="color:#8FE3CF;font-size:13px;font-weight:600;">HEDGING STRATEGY CALCULATOR</p>
+<h2 style="color:white;font-size:30px;margin:8px 0;">🧮 期貨避險試算器</h2>
+<p style="color:#DCECE9;font-size:14px;">Soybean Futures Hedging Calculator</p>
+</div>
+""", unsafe_allow_html=True)
     st.caption("針對未來大豆採購需求，計算多頭期貨避險口數、實際覆蓋率與名目價值。")
 
     selected = st.session_state.get("selected_soybean_exposure")
@@ -882,7 +923,13 @@ if menu == "3. 期貨避險試算器" and saved_result:
 # 模組 4～5：下一階段逐一改造
 # =====================================================
 elif menu == "4. 情境分析":
-    st.header("📊 大豆價格情境分析")
+        st.markdown("""
+<div style="background:linear-gradient(120deg,#10243A,#176B68);padding:28px 34px;border-radius:16px;margin-bottom:22px;">
+<p style="color:#8FE3CF;font-size:13px;font-weight:600;">RISK SCENARIO ANALYSIS</p>
+<h2 style="color:white;font-size:30px;margin:8px 0;">📊 情境分析</h2>
+<p style="color:#DCECE9;font-size:14px;">Soybean Price Risk & Hedging Scenario Analysis</p>
+</div>
+""", unsafe_allow_html=True)
     st.caption(
         "模擬未來大豆現貨與期貨價格變動，"
         "比較不避險及不同期貨避險比例下的有效採購成本。"
@@ -1422,7 +1469,13 @@ elif menu == "4. 情境分析":
     )
 
 elif menu == "5. 歷史回測":
-    st.header("⏳ 大豆期貨避險歷史回測")
+        st.markdown("""
+<div style="background:linear-gradient(120deg,#10243A,#176B68);padding:28px 34px;border-radius:16px;margin-bottom:22px;">
+<p style="color:#8FE3CF;font-size:13px;font-weight:600;">HISTORICAL BACKTESTING</p>
+<h2 style="color:white;font-size:30px;margin:8px 0;">📉 歷史回測</h2>
+<p style="color:#DCECE9;font-size:14px;">Historical Hedging Performance & Strategy Evaluation</p>
+</div>
+""", unsafe_allow_html=True)
     st.caption(
         "使用 ZS=F 歷史行情進行滾動採購模擬，比較不同避險比例下的成本波動。"
     )
