@@ -153,8 +153,38 @@ def show_database_status(compact: bool = False):
 # =====================================================
 # 側邊欄導覽
 # =====================================================
-st.sidebar.title("🌱 系統功能選單")
-st.sidebar.caption("大豆期貨避險決策支援系統｜完整展示版")
+st.sidebar.markdown("""
+<div style="padding: 16px 4px 22px 4px;">
+    <div style="
+        font-size: 28px;
+        font-weight: 800;
+        color: #FFFFFF;
+        letter-spacing: 1px;
+    ">
+        🌱 SoyHedge
+    </div>
+
+    <div style="
+        font-size: 12px;
+        color: #8FE3CF;
+        margin-top: 6px;
+        letter-spacing: 1.5px;
+    ">
+        FINANCIAL RISK MANAGEMENT
+    </div>
+
+    <div style="
+        font-size: 13px;
+        color: #CBD5E1;
+        margin-top: 14px;
+        line-height: 1.8;
+    ">
+        大豆期貨避險決策支援系統
+        <br>
+        Financial Technology Platform
+    </div>
+</div>
+""", unsafe_allow_html=True)
 
 menu = st.sidebar.radio(
     "請選擇模組：",
@@ -177,8 +207,32 @@ st.sidebar.caption("資料代碼：ZS=F｜行情可能延遲，僅供專題研�
 # 模組 0：系統首頁
 # =====================================================
 if menu == "0. 系統首頁":
-    st.title("🌱 大豆期貨避險決策支援系統")
-    st.subheader("以美國大豆採購企業之價格風險為例")
+       st.markdown("""
+    <div style="
+        background: linear-gradient(120deg, #10243A, #176B68);
+        padding: 42px;
+        border-radius: 18px;
+        color: white;
+        margin-bottom: 25px;
+    ">
+        <p style="color:#8FE3CF; font-weight:600;">
+            SOYHEDGE | FINANCIAL TECHNOLOGY
+        </p>
+
+        <h1 style="color:white; font-size:38px;">
+            大豆期貨避險決策支援系統
+        </h1>
+
+        <p style="color:#DCECE9; font-size:18px;">
+            Soybean Futures Hedging Decision Support System
+        </p>
+
+        <p style="color:#DCECE9;">
+            整合市場行情、採購曝險管理、避險策略分析與歷史回測，
+            協助企業進行價格風險管理。
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
     st.info(
         "本系統整合大豆期貨行情、採購曝險管理、避險口數試算、價格情境分析與歷史回測，協助企業比較不同期貨避險策略。"
