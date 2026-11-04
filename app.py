@@ -6,6 +6,54 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded",
 )
+st.markdown("""
+<style>
+/* 網站背景 */
+.stApp {
+    background-color: #F4F7FB;
+    color: #172B4D;
+}
+
+/* 側邊導覽列 */
+section[data-testid="stSidebar"] {
+    background-color: #10243A;
+}
+
+section[data-testid="stSidebar"] * {
+    color: #FFFFFF;
+}
+
+/* 主標題 */
+h1, h2, h3 {
+    color: #17365D;
+    font-family: Arial, sans-serif;
+}
+
+/* 數據卡片 */
+div[data-testid="stMetric"] {
+    background: #FFFFFF;
+    padding: 20px;
+    border-radius: 14px;
+    border: 1px solid #E1E8F0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* 按鈕 */
+.stButton > button {
+    background-color: #008F75;
+    color: white;
+    border-radius: 10px;
+    border: none;
+    font-weight: bold;
+}
+
+/* 表格 */
+div[data-testid="stDataFrame"] {
+    border-radius: 12px;
+    overflow: hidden;
+}
+</style>
+""", unsafe_allow_html=True)
 
 from supabase import create_client, Client
 import yfinance as yf
