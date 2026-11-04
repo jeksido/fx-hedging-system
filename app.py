@@ -207,7 +207,7 @@ st.sidebar.caption("資料代碼：ZS=F｜行情可能延遲，僅供專題研�
 # 模組 0：系統首頁
 # =====================================================
 if menu == "0. 系統首頁":
-        st.markdown("""
+    st.markdown("""
 <div style="background:linear-gradient(120deg,#10243A,#176B68);padding:42px;border-radius:18px;margin-bottom:25px;">
 <p style="color:#8FE3CF;font-weight:600;">SOYHEDGE | FINANCIAL TECHNOLOGY</p>
 <h1 style="color:white;font-size:38px;">大豆期貨避險決策支援系統</h1>
