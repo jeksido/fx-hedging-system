@@ -254,7 +254,7 @@ if menu == "0. 系統首頁":
 # 模組 1：大豆期貨行情儀表板
 # =====================================================
 elif menu == "1. 大豆期貨行情儀表板":
-       st.markdown("""
+    st.markdown("""
 <div style="background:linear-gradient(120deg,#10243A,#176B68);padding:28px 34px;border-radius:16px;margin-bottom:22px;">
 <p style="color:#8FE3CF;font-size:13px;font-weight:600;">MARKET INTELLIGENCE</p>
 <h2 style="color:white;font-size:30px;margin:8px 0;">📈 大豆期貨行情儀表板</h2>
@@ -263,7 +263,6 @@ elif menu == "1. 大豆期貨行情儀表板":
 """, unsafe_allow_html=True)
 
     st.caption("資料來源：Yahoo Finance｜ZS=F 為 CBOT 大豆期貨行情代理資料，行情可能延遲。")
-
     c1, c2 = st.columns(2)
     with c1:
         period_label = st.selectbox(
@@ -335,7 +334,7 @@ elif menu == "1. 大豆期貨行情儀表板":
                 ]
             )
 
-                fig.update_layout(
+        fig.update_layout(
             title="CBOT 大豆期貨歷史行情（ZS=F）",
             xaxis_title="日期",
             yaxis_title="美分／蒲式耳",
@@ -384,7 +383,7 @@ elif menu == "1. 大豆期貨行情儀表板":
 # 模組 2：大豆採購曝險管理
 # =====================================================
 elif menu == "2. 大豆採購曝險管理":
-       st.markdown("""
+    st.markdown("""
 <div style="background:linear-gradient(120deg,#10243A,#176B68);padding:28px 34px;border-radius:16px;margin-bottom:22px;">
 <p style="color:#8FE3CF;font-size:13px;font-weight:600;">PROCUREMENT RISK MANAGEMENT</p>
 <h2 style="color:white;font-size:30px;margin:8px 0;">📝 大豆採購曝險管理</h2>
@@ -633,7 +632,7 @@ elif menu == "2. 大豆採購曝險管理":
 # 模組 3：大豆期貨避險試算器
 # =====================================================
 elif menu == "3. 期貨避險試算器":
-        st.markdown("""
+    st.markdown("""
 <div style="background:linear-gradient(120deg,#10243A,#176B68);padding:28px 34px;border-radius:16px;margin-bottom:22px;">
 <p style="color:#8FE3CF;font-size:13px;font-weight:600;">HEDGING STRATEGY CALCULATOR</p>
 <h2 style="color:white;font-size:30px;margin:8px 0;">🧮 期貨避險試算器</h2>
@@ -923,7 +922,7 @@ if menu == "3. 期貨避險試算器" and saved_result:
 # 模組 4～5：下一階段逐一改造
 # =====================================================
 elif menu == "4. 情境分析":
-        st.markdown("""
+    st.markdown("""
 <div style="background:linear-gradient(120deg,#10243A,#176B68);padding:28px 34px;border-radius:16px;margin-bottom:22px;">
 <p style="color:#8FE3CF;font-size:13px;font-weight:600;">RISK SCENARIO ANALYSIS</p>
 <h2 style="color:white;font-size:30px;margin:8px 0;">📊 情境分析</h2>
@@ -1469,7 +1468,7 @@ elif menu == "4. 情境分析":
     )
 
 elif menu == "5. 歷史回測":
-        st.markdown("""
+    st.markdown("""
 <div style="background:linear-gradient(120deg,#10243A,#176B68);padding:28px 34px;border-radius:16px;margin-bottom:22px;">
 <p style="color:#8FE3CF;font-size:13px;font-weight:600;">HISTORICAL BACKTESTING</p>
 <h2 style="color:white;font-size:30px;margin:8px 0;">📉 歷史回測</h2>
