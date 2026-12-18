@@ -143,6 +143,61 @@ except Exception as exc:
     SUPABASE_READY = False
     SUPABASE_ERROR = exc
 
+import hashlib
+import hmac
+import os
+
+
+def _verify_credentials(email: str, password: str) -> bool:
+    expected_email = ""
+    expected_password = ""
+    expected_hash = ""
+    try:
+        auth_cfg = st.secrets.get("auth", {})
+        expected_email = str(auth_cfg.get("email", "")).strip().lower()
+        expected_password = str(auth_cfg.get("password", ""))
+        expected_hash = str(auth_cfg.get("password_sha256", "")).strip().lower()
+    except Exception:
+        pass
+
+    expected_email = expected_email or os.getenv("APP_EMAIL", "").strip().lower()
+    expected_password = expected_password or os.getenv("APP_PASSWORD", "")
+    expected_hash = expected_hash or os.getenv("APP_PASSWORD_SHA256", "").strip().lower()
+
+    if not expected_email or (not expected_password and not expected_hash):
+        return False
+
+    email_ok = hmac.compare_digest(email.strip().lower(), expected_email)
+    if expected_hash:
+        input_hash = hashlib.sha256(password.encode("utf-8")).hexdigest().lower()
+        pwd_ok = hmac.compare_digest(input_hash, expected_hash)
+    else:
+        pwd_ok = hmac.compare_digest(password, expected_password)
+    return email_ok and pwd_ok
+
+
+def render_login_gate():
+    if st.session_state.get("logged_in"):
+        return
+
+    st.title("🌱 大豆期貨避險決策支援系統 — 登入")
+    with st.form("login_form"):
+        email = st.text_input("帳號 / Email")
+        password = st.text_input("密碼", type="password")
+        submitted = st.form_submit_button("登入")
+
+    if submitted:
+        if _verify_credentials(email, password):
+            st.session_state.logged_in = True
+            st.session_state.auth_email = email.strip()
+            st.rerun()
+        else:
+            st.error("帳號或密碼錯誤，或尚未設定 Secrets / 環境變數。")
+
+    st.stop()
+
+
+render_login_gate()
 
 # =====================================================
 # 大豆行情資料
@@ -415,6 +470,13 @@ components.html("""<script>
 
 st.sidebar.markdown("---")
 show_database_status(compact=True)
+
+st.sidebar.caption(f"👤 登入帳號：{st.session_state.get('auth_email', '')}")
+if st.sidebar.button("登出", use_container_width=True):
+    st.session_state.logged_in = False
+    st.session_state.auth_email = ""
+    st.rerun()
+
 st.sidebar.caption("資料代碼：ZS=F｜行情可能延遲，僅供專題研究使用。")
 
 
